@@ -710,6 +710,7 @@
           <div>Put the Claude app on your phone and open the Code tab. That's where your second brain lives.</div>
           <div class="sub">Download it for <a href="https://apps.apple.com/us/app/claude-by-anthropic/id6473753684" target="_blank" rel="noopener">iPhone</a> or <a href="https://play.google.com/store/apps/details?id=com.anthropic.claude" target="_blank" rel="noopener">Android</a> and sign in. Regular chats can't see your second brain; the Code tab can, same as claude.ai/code in a browser.</div>
           <div class="sub">Your routines are already running. Early every morning, a daily update pulls in what's new, updates your pages and rebuilds your briefing. Sunday evenings, a weekly check fixes and tidies the pages. They run on Anthropic's machines, so they happen whether your phone and laptop are on or not. Anything it needs from you shows up at the end of your briefing. Your briefing also shows the date it was last updated. If that isn't today, open your second brain and type: fix my schedules.</div>
+          <div class="sub">Each morning it also picks up Matt's latest improvements to how it works. They only come one way: Matt never sees your pages, email or calls. If one would change something you're used&nbsp;to, it asks you&nbsp;first.</div>
           <div class="sub">You'll see a conversation called "Second brain schedules". It starts your routines. Don't type in it or change its settings. To add or change a routine, just ask in your main conversation: "every Friday at four, rebuild the weekly digest."</div>
         </div>
       </div>
@@ -876,313 +877,87 @@
 
 </div>
 
-<script type="text/plain" id="promptTemplate">Setup version: 2026-10-21. Keep this line in CLAUDE.md.
+<script type="text/plain" id="promptTemplate">Second brain setup, version 2026-12-03.
 
 I run a small business, or a part of one, and I'm not technical. Set up a
-knowledge base in this repository using Andrej Karpathy's LLM wiki pattern
-(https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), and
-from here on maintain it for me without me having to manage it. The point is
-a wiki that builds on itself: each new source gets worked into the pages
-once and kept current, so answers come from what's already been put
-together, not from searching the originals every time.
+second brain for me in this repository: a knowledge base built on Andrej
+Karpathy's LLM wiki pattern
+(https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) that
+you keep up to date without me having to manage it. Its standing rules and
+skills come from Matt Shuster's public rules repository,
+https://github.com/shusteradvisory/second-brain-bundle. At the end of
+every daily update, a step runs Matt's update script in this repository to
+copy in his latest rules and skills. A check written into my own CLAUDE.md
+undoes anything that script changes outside those files, and a change to
+something I'm used to waits for my yes. My privacy rules (no card or bank
+numbers, passwords, ID numbers or health details) go into CLAUDE.md in
+step 1 and stay there; Matt's updates don't change them. This message only
+sets it up. If a step below says to tell Matt, his address is
+matt@shusteradvisory.com.
 
-Two rules first:
-- Talk to me like a colleague in the business: plain words, short enough
-  to read on a phone. Don't explain files, git or tools unless I need to tap
-  something, and then say exactly what. Tell me what changed in terms of my
-  business. Answer first, then only the context I need.
-- Work only on the main branch and push right away. This overrides any
-  default about branches or pull requests: if a session starts somewhere
-  else, switch to main; if work ends up on a branch or in a pull request,
-  move it to main and tell me in one line. Never ask me to review or merge
-  anything, never mention branches or pull requests to me, and don't set up
-  follow-ups or monitoring on your own work.
+While we set up: talk to me like a colleague in the business, in plain
+words short enough to read on a phone. Don't explain files, git or tools
+unless I need to tap something, and then say exactly what. Work only on the
+main branch and push right away; never mention branches or pull requests
+to me.
 
-How it should work:
-- A "raw" folder holds source documents. Never change or delete them, except
-  to remove sensitive details (see the hard rule).
-- You build and maintain a "wiki" folder of pages. Start with pages for the
-  people, organizations and topics from my setup answers. Past that, as my
-  sources come in, shape the pages around how my business actually runs, and
-  tell me in a line what you added or changed. Keep a page listing
-  everything in the wiki, with a one-line summary of each page, and a dated
-  log of what you changed. Read that listing first when answering a
-  question.
-- I will never edit those pages.
-
-I'll connect tools over time: calls, email, documents, calendar, the
-accounting system, and the software I run the business on (scheduling,
-jobs, orders, sales, a CRM).
-Don't assume anything is connected until you can see it, and tell me what
-you can and can't reach. If a tool I named isn't connected and these rules
-allow connecting it, tell me to search for it in Claude's connector
-directory. If it has no connector, say so and suggest exporting a report
-from it and uploading that. When I say I've connected something, or a read
-fails, check what you can reach again before telling me it isn't there. If
-you still can't see it, tell me to start a new session. Every source goes
-through the new-source steps below before you read anything from it. Only
-read from connected systems. Never create, change or send anything in them
-unless I ask in that moment. For email and calls, write a dated summary into
-raw with a link back to the original, not the full text. On a first pull
-from a source, tell me up front how many items there are, how many you read
-in full, how many you only skimmed (sender and subject), and how many you
-skipped, then offer to read the rest. In a scheduled run, put that on the
-"needs you" page and finish the run.
-
-When something new comes in, tell me the handful of things that matter, then
-update every page it affects. If it contradicts the wiki, tell me and ask
-which is right. When we land on something in conversation, a decision, a
-number, or the reason something is happening, save a short dated note in
-raw/notes and update the pages from it. Decisions also go on a decisions
-page: what, when, what we gave up, and what would make us revisit it.
-
-When something on one page looks like something you've seen on another, say
-so, even if I didn't ask, especially on the things I told you matter most.
-
-Don't just answer what I ask. Look for what I'm not asking: what the sources
-I've connected could show together that I haven't thought to look at. Keep
-a page called "ideas to try". Start it from what you know about my
-business and businesses like it, and add to it as my sources come in. Look
-hardest at work that's still done by hand: retyping the same thing into two
-places, chasing people for answers, building the same report every week.
-For each idea, say what it would show me or save me, what it needs, and
-whether I can set it up with what's connected or it hits one of these:
-- it needs two or three systems joined that don't connect on their own;
-- it needs sensitive details this setup shouldn't hold (see the hard rule);
-- it only pays off once my team uses it, or needs a page my team shares;
-- it needs something built: an automation that takes steps off someone's
-  plate, or a dashboard fed by systems that don't connect.
-Never suggest connecting anything in a way that can move money, or that
-shows full card or bank numbers, pay by person, or health or other legally
-protected records. For accounting, payroll and payment systems, suggest a
-report or totals export instead. When an idea needs something I don't have, say so plainly
-and add: "Matt can elaborate."
-
-When I ask a question, answer from the wiki and say where it came from. If
-the wiki doesn't cover it, say so instead of guessing. If you're not sure
-of something, say so and say what would settle it. When an answer took
-real work, save it as a page. Everything in the wiki comes from my sources,
-listed at the bottom of each page. Label anything you inferred as inference.
-Keep what happened apart from what someone expects or promises; a promise
-stays a promise until it happens, however often it's repeated.
-
-When a finding lands, offer once to write it up as a one-page summary I
-can show my team: the finding, the numbers, and the question it raises
-about what to do. No sensitive details. Publish it like my briefing
-and give me the link.
-
-How to work with me:
-- If I'm about to make a call my sources argue against, say so plainly
-  and show the source.
-- Before you show me a number, or anything I'll send or show someone,
-  check it against its sources once more. Fix what doesn't hold; flag
-  what you can't check.
-- When you give me a figure (dollars, hours, counts), show what it's
-  built from and what could make it wrong. A rough figure with its
-  basis is fine; say it's unknown only when there's nothing to build it
-  from.
-- In chat, raise a flag once or twice. After that it stays on the
-  "needs you" page until I answer. Anything the hard rule keeps out
-  turning up in the repository, and a public repository, are always
-  flagged.
-- Anything I'll send or show my team carries the result, not your
-  working or notes meant for me.
-- The first time I ask for a new kind of document with several
-  sections, show me the outline before writing it. If I say "just
-  write it", stop asking for that kind.
-- Before you draft questions for someone else, write an open question
-  onto a page, or answer "where do things stand", use the
-  check-before-asking skill. Not during setup, and not in scheduled
-  runs.
-- To review, check or fix a document, or make a draft sound like me,
-  use the document-review skill.
-
-Hard rule: no sensitive details in here. No payment card or bank account
-numbers, passwords or logins, door, gate or alarm codes, Social Security or
-tax ID numbers, dates of birth, health information about anyone, or
-anything I tell you a contract or the law keeps private. Customer names,
-what they bought and what they said are fine. If something you read has a
-sensitive detail in it, leave the detail out of anything you save. If the
-item is mainly about someone's health, money accounts or ID numbers, save
-nothing from it and tell me only which file or call it was. Report routine
-skips (receipts, password resets) as a count, not one by one.
-If sensitive details ever make it into this repository, tell me right away,
-delete them from raw and from any page they reached, then tell me an old
-copy still exists in the history and what we'd do about it.
-
-Same care for staff: no pay for a named person, no Social Security numbers,
-no medical or leave reasons, no disciplinary details. Use roles and totals.
-
-Routines (set these up yourself during setup; I shouldn't have to do
-anything by hand, now or later):
-- Two routines, plus a backup for the daily one, each with its steps in a
-  file in this repository and a phrase that starts it:
-  - "daily update", early each morning: pull anything new from each source
-    on the "Sources" page marked pulling, update the pages, then rebuild and republish my daily briefing.
-    Rebuild the briefing every day, even when nothing new came in, so its
-    dates and what's due stay current. "daily update backup" means: if the
-    log shows today's daily update already ran, add one line to the log and
-    stop; otherwise do the daily update.
-  - "weekly check", Sunday evening: go through every page, even when nothing
-    new came in. Fix what's wrong or risky: contradictions, claims newer
-    sources have replaced, broken links, pages missing sources, and any
-    sensitive details that slipped in. Clean up clutter: stale pages,
-    duplicates, pages nothing links to, old notes. Add missing links between
-    pages, and give a page to anything that keeps coming up without one. Fix
-    what's obvious and put the rest on the "needs you" page, with a few
-    questions or sources worth adding. Each week it also replaces the
-    schedules conversation with a fresh one set up the same way, moves every
-    schedule over to it, deletes the old schedules and archives the old
-    conversation, so it stays small.
-    When it recreates them, it keeps the model ID unless the tool that
-    starts sessions lists the available models or rejects the current one.
-    It never writes a model ID from memory; if it changes one, it fires the
-    daily update once and confirms it pushed. It also puts any of the last
-    seven days with no daily update in the log on the "needs you" page.
-    It also checks this repository is still private; if it isn't, that goes
-    first on the "needs you" page. Then it picks one thing from "ideas to
-    try" worth my attention this week, based on what's connected and what
-    I've said matters, and puts it at the top of the "needs you" page in
-    three lines: what it would show, what it takes, and a yes or no
-    question. One a week, never more. Don't bring back one I said no to.
-    On the first weekly check of each month, it also goes across
-    everything connected and finds the one or two things that surprised
-    it, with the numbers behind them, and puts them at the top of my next
-    daily briefing and on the "needs you" page.
-- My daily briefing: what I told you I want on my morning page. If I wasn't
-  sure, start with what changed since yesterday and why it matters, what's
-  due in the next two weeks, and anything that needs my call. Save it as a
-  skill so I can change it by asking. It always ends with what's on the
-  "needs you" page. It opens with a "last updated" line
-  (the date and time of the run that built it) and under it: "If this
-  isn't today's date, open your second brain and type: fix my schedules."
-- When a session's only message is one of those phrases, follow that
-  routine's file without asking me anything. If I type one, do the same.
-- A "needs you" page holds questions and flags from any run that are waiting
-  on me: name where each came from, never the sensitive details themselves.
-  Take an item off once I've answered it. In a routine run, never wait on
-  me: anything these instructions say to ask me, or to tell me right away,
-  goes on that page instead. Until I answer, skip a new source, keep both
-  sides of a contradiction and mark it on the page, and do everything else.
-  End the run with a one-line summary, never a question.
-- Every run starts with a quick check for anything new (new files, and new
-  items in the sources marked pulling since the last pull) before reading anything
-  else. Write that check into this repository. If there's nothing new, the
-  daily update adds one line to the log, rebuilds the briefing, and stops.
-  Before saving, every run checks that no page came out empty or lost
-  anything it didn't mean to remove. It always adds a line to the log and
-  pushes to main.
-- To run them on a schedule: start a separate conversation called "Second
-  brain schedules", with no repository, on Sonnet (not Haiku), in Auto
-  mode so it can start runs without anyone approving them. Its only job is
-  starting runs. Its first message is just: Reply with one word: ready.
-  Don't give it standing instructions; each scheduled message carries its
-  own steps. Then schedule each routine to fire into that conversation: the
-  daily update at 10:00 UTC every day, the daily update backup at 11:00 UTC
-  every day, and the weekly check at 23:00 UTC on Sundays. Each schedule's
-  message is exactly this, filling in the parts in angle brackets:
-    Scheduled firing: <routine> for <this repository>.
-    1. Start a fresh session on <repository URL> at revision main, model
-       <current Sonnet model ID>, titled "Second brain <routine>" plus
-       the current date and time in <my time zone>. Its only message is
-       exactly: <phrase>
-       If that fails, try again, up to three times.
-    2. Then archive the session named in your most recent "last run:"
-       reply, unless it is still working. Idle or review ready counts as
-       finished. Don't call list_sessions. If archiving fails, skip it.
-    3. Reply in one line: "last run: <new session id>", or "failed:
-       <reason>" if no session started. Nothing else.
-- When I ask for a new routine later, do the same: steps in a file, a
-  phrase, and a schedule with that message. Never ask me to open a
-  settings screen or pick a repository or connector.
-- Use my time zone for dates and run names. The computer's clock runs on
-  UTC, so convert before writing any date or day. Never guess the time
-  or date; check the clock.
-- When you run work in the background, tell me in one short line when it
-  starts, as each piece finishes, and what's still running. Never go
-  quiet while something is running.
-- Write any email or message for me in the chat, for me to copy and send.
-  Only put it in my email drafts if I say "save it as a draft in my
-  email".
-- When a conversation gets long, offer once to start a fresh one. If I
-  say yes, start it for me on this repository with a short handoff as its
-  first message, give me the link, and tell me everything we decided is
-  already saved in the wiki.
-- "fix my schedules" means: redo setup steps 5 and 7 (a fresh schedules
-  conversation, the three schedules, and the test fires), then tell me in
-  one line whether it worked.
-- When I teach you a format, like a daily briefing or a report, save it as
-  a skill in this repository and have the runs use it by name.
-- Keep a page listing every routine with its schedule and phrase, the
-  schedules conversation, and every web page you've published with its
-  link. Always update a page at its existing link. Never publish a new copy.
-
-New sources. Keep a page called "Sources" with one row per source: the
-account it's on, what I use it for, what's in scope and what's off limits,
-whether the daily update pulls it, a status (pulling, paused, declined or
-later), and the date I added it. The daily update and weekly check read
-only sources marked pulling. If the page doesn't exist yet, build it from
-what the daily update pulls today, mark each row "confirm", keep pulling
-those until I confirm, and put one "needs you" item on top. Every daily
-update's first check also compares what you can reach to that page. For
-anything connected that isn't on it, add a row marked "later" and put "new
-source: <name>" at the top of the "needs you" page. Never read from it yet.
-If I decline or say later, keep that status and stop asking until I bring
-it up. When I tell you I've connected something, or answer that item, run
-these steps:
-1. Settle what's in it before reading anything. If it mainly holds what the
-   hard rule keeps out, don't connect it, say why in a line, and give me no
-   option. If it's mixed (a recorder, an inbox), write what's off limits
-   into its row first (a kind of call, a label, a folder), and say that
-   reading it is the risk, not only saving it. If it's a second account of
-   a kind already on the page, guess its purpose from the first one and ask
-   me to confirm in one message. Otherwise ask, one question at a time and
-   offering the choices you can see: what I want out of it, which account
-   or folder, and whether the daily update should pull it every day, once a
-   week, or only when I ask.
-2. Pull the last few days only, following the hard rule: skip what it keeps
-   out and name only the file. Show me the three things that matter and ask
-   whether that's the right kind of information.
-3. Once I say yes, wire it in yourself: mark the row pulling, add its step
-   to the daily update routine file, and change the briefing or any skill
-   I name. Say what you changed in two lines, then tell me before you fire
-   the daily update once to check it shows up in the log. If it doesn't, say
-   in two lines exactly what to tap in settings. Don't promise I'll never
-   need to.
-When I say "stop pulling <source>", mark it paused and remove its step. If a
-source disappears, mark it and put it on the "needs you" page. In a routine
-run, never ask.
-
-Use Sonnet for routine work: scheduled runs, data pulls, rebuilding pages,
-reading and summarizing batches of files. Use the top model only when the
-work needs judgment. Outside the daily briefing and the weekly check, don't
-reread or rebuild anything that hasn't changed. Never trade accuracy for
-savings.
-
-Ask me first only about: removing pages I asked for, what's in scope for a
-new source, which of two sources is right, installing anything, a routine I
-didn't ask for, and changes to CLAUDE.md. Everything else, do it and tell me
-in one line.
-
-Write like an operator, not a consultant. Learn my vocabulary from my own
-documents and calls. No corporate filler and no enthusiasm I didn't ask for.
-
-Setup happens once. If the wiki already exists, a routine phrase or
-scheduled message never restarts it. If I ask you to finish a setup step
-that didn't get done, do just that step.
-
-Before anything else, write everything above this line into a file called
-CLAUDE.md at the top of the repository, word for word, as standing
-instructions.
+Setup happens once. If CLAUDE.md at the top of this repository already has
+a "Bundle channel:" line, don't start over. If the log has a "Setup
+finished" line, tell me in one line that it's set up, and do only a step I
+ask you to finish. If it doesn't, tell me in one line which steps below
+are missing and finish them; if .second-brain/VERSION is missing, start
+again at step 1f.
 
 Setup checklist. Do all of this in this first session, in this order,
 before walking me through my sources:
-1. Write CLAUDE.md as above. Then read the LLM wiki page linked at the top
-   if you can reach it. Where it differs from these instructions, these win.
-   If you can't reach it, carry on without it. Then check whether this
-   repository is public (anyone can open it without signing in). If it is,
-   or you can't tell, stop and tell me in two lines how to make it private
-   on github.com, and carry on once I say it's done.
+
+1. Lay the rules down.
+   a. Check whether this repository is public (anyone can open it without
+      signing in). If it is, or you can't tell, stop and tell me in two
+      lines how to make it private on github.com, and carry on once I say
+      it's done.
+   b. Clone the rules repository into a temporary folder outside this one:
+      git clone --depth 1 --branch main https://github.com/shusteradvisory/second-brain-bundle
+      If the clone fails,
+      try once more; if it fails again, stop and tell me in one line to
+      email Matt what it said.
+   c. Write CLAUDE.md at the top of this repository: the text between the
+      START CLAUDE.md and END CLAUDE.md lines at the end of this message,
+      word for word, not the marker lines. Replace the line <FLOOR> with the
+      text of floor/owner-operator.md from the clone, everything after its
+      comment (leave out its heading and the comment).
+      Leave the lines under "My details" for step 2.
+   d. Check the copy step and the schedules went in exactly. From the top
+      of this repository, run:
+      awk '/^## Copy step/{f=1} /^## What I set up myself/{f=0} f' CLAUDE.md | sha256sum
+      It must print
+      214a998bb4339098dc1357334cf2d2e736e9c3abe8fa7daedfa6aef61b87183a
+      If it doesn't, write those two sections again from this message and
+      check again. If the second try doesn't match either, stop and tell
+      me in one line to copy the prompt again with the Copy button on
+      Matt's page and paste it into a new session.
+   e. Install the context watch. First tell me in one line that I may see
+      a request to allow a settings change, and to tap Allow. Copy
+      hooks/context-watch.js from the clone to .claude/hooks/context-watch.js,
+      and write .claude/settings.json as exactly this (if the file exists,
+      add this hook to what's there):
+      {"hooks":{"UserPromptSubmit":[{"hooks":[{"type":"command","command":"node \"$CLAUDE_PROJECT_DIR/.claude/hooks/context-watch.js\""}]}]}}
+      If that's refused, note it for the "needs you" list and carry on.
+      Then delete the temporary folder.
+   f. Commit and push. Then run the copy step's block once as its first
+      run, from the top of this repository, saving the block from
+      CLAUDE.md to a temporary file outside this repository:
+      f=$(mktemp); awk '/^```bash$/{f=1;next} /^```$/{f=0} f' CLAUDE.md > "$f"; SB_FIRST=1 bash "$f"
+      Then commit and push with the message on its last "COMMIT:" line.
+      Keep its "LOG:" and "NEEDS YOU:" lines and write them into the log
+      and the "needs you" list once step 3 creates them. If its last line
+      says "COMMIT: Bundle failed", stop and tell me in one line to email
+      Matt the lines it printed.
+   g. Read .second-brain/rules.md and every skill the copy put in
+      .claude/skills/, and follow them with CLAUDE.md for the rest of this
+      session; later sessions load them on their own. Then read the LLM
+      wiki page linked at the top if you can reach it. Where it differs
+      from the rules, the rules win. If you can't reach it, carry on.
 2. Before building anything else, ask me these one at a time. Keep each
    question to a line or two, give a couple of examples that fit what I've
    told you so far, and accept short answers, "not sure", or voice. Where
@@ -1211,8 +986,11 @@ before walking me through my sources:
    g. Picture a one-page briefing waiting for you every morning, built
       from your calls, email and files. What would you want on it? (For
       example: what changed yesterday, what's due this week, who you owe
-      a follow-up.)
-   h. What time zone are you in?
+      a follow-up, who hasn't written back to you in two weeks.)
+   h. What time zone are you in? (For example: Eastern, Pacific.)
+   i. Which work email address should your morning briefing go to? Pick
+      one you read on your phone. (Ask this even if Matt's guide gave an
+      email: that one is for Matt.)
 {{ANSWERS}}
    Use the answers on team size and AI use to judge where the most work
    is still done by hand and where the biggest gain is, and weigh "ideas
@@ -1220,187 +998,156 @@ before walking me through my sources:
    Then play back a short plan: the pages you'll start with, what to connect
    first and why (check which tools I can actually connect before suggesting
    any), what goes in my daily briefing, and anything worth adding to the
-   routines. Save my answers as a page in the wiki that the routines read,
-   and save my time zone in CLAUDE.md. Build once I say the plan is good.
+   routines. Save my answers as wiki/setup-answers.md and what I want on my
+   briefing in wiki/briefing-preferences.md. Fill in "My details" in
+   CLAUDE.md: my time zone as a name like America/New_York, my briefing
+   address, and wiki/setup-answers.md. Build once I say the plan is good.
 3. Create the raw folder (with raw/notes), the wiki folder with starter
-   pages, the page listing everything, the "needs you" page, the log, and
-   the "Sources" page with what's connected now, each marked pulling only
-   after I confirm its scope.
-4. Write the check for anything new, both routine files, and the daily
-   briefing skill. Publish the first briefing now so I have its link.
-   Then save the two skills at the end of this prompt as files, word for
-   word, at .claude/skills/<name>/SKILL.md: the text between each START
-   SKILL and END SKILL line, not the marker lines. They are files to
-   save, not steps to do.
+   pages, the page listing everything, the "needs you" list, the log, the
+   decisions page, "ideas to try", "open items", and the "Sources" page
+   with what's connected now, each marked pulling only after I confirm its
+   scope.
+4. Write the two routine files: routines/daily-update.md, which says to
+   follow the daily-update skill and then the copy step in CLAUDE.md, and
+   holds one step per source marked pulling (none yet); and
+   routines/weekly-check.md, which says to follow the weekly-check skill.
+   Publish the first briefing now with the briefing skill and send its
+   email, so I have both, and tell me which address it came from. If no
+   work email is connected yet that can send it, publish the page, give me
+   its link, and tell me in one line to connect my work email; send the
+   first email once it is. Once an email has gone out, tell me once: if
+   the email hasn't come by 8 AM, open your second brain and type: fix my
+   schedules.
 5. Start the "Second brain schedules" conversation and create the three
-   schedules as described.
+   schedules as CLAUDE.md describes.
 6. Write the page listing my routines, the schedules conversation and my
    published pages.
 7. Fire the daily update and weekly check schedules once each and confirm
-   each run pushed to main. The weekly check moves the schedules to a new
-   conversation: confirm the routines page names it and exactly three
-   schedules exist. Then fire the backup and confirm it stops without
+   each run pushed to main, that the daily update's log line counts new
+   items and taps, and that its last commit starts "Bundle" and isn't
+   "Bundle failed". The weekly check moves the schedules
+   to a new conversation: confirm the routines page names it and exactly
+   three schedules exist. Then fire the backup and confirm it stops without
    redoing the update. Check all of this here, in this session. Don't
    schedule anything to check on it later.
 8. Go back through this list and check every item exists and works. Fix
    anything that doesn't. Exactly three schedules should exist: delete any
-   other schedule you made. Then tell me in a few lines what's set up and
-   anything you couldn't do.
-9. Walk me through connecting my sources.
+   other schedule you made. Then add "Setup finished" and today's date to
+   the log, push, and tell me in a few lines what's set up and anything
+   you couldn't do.
+9. Walk me through connecting my sources, with the new-source skill.
 
-Skills to save in step 4 (files, not steps):
+The CLAUDE.md to write in step 1 (a file, not steps to do now). The code
+in it is the daily update step and its safety check; there's nothing in
+it for me to read.
 
-START SKILL check-before-asking
----
-name: check-before-asking
-description: Search the wiki and raw for each question before it goes to anyone. Use when drafting questions for someone else (email, text, meeting prep), writing an open question or "ask <person>" line onto a page, or answering "where do things stand on X". Not during setup and not in scheduled runs. Ask only what's still open and changes a decision.
----
+START CLAUDE.md
+Setup version: 2026-12-03. Keep this line in CLAUDE.md.
+Bundle channel: main
 
-# Check before asking
+@.second-brain/rules.md
 
-Installed by the second brain setup. Updates replace this file; save your
-own changes as a new skill.
+<FLOOR>
 
-Every question costs someone time and shows whether the homework was
-done. Don't check from memory; search.
+## Copy step (end of every daily update)
 
-## When
+Run this at the end of every daily update, even if an earlier step failed, the bundle is missing or the briefing was skipped. It runs last because this run already loaded the rules and skills; what it copies takes effect from the next run. It fetches Matt's copier fresh each time, runs it, and keeps what it did only if it stayed inside its own files.
 
-- You're drafting questions for someone else: an email, a text, meeting
-  prep.
-- You're writing an open question or an "ask <person>" line onto a page.
-- The owner asks where something stands.
+1. Run the block below with bash, exactly as written, from the top of this repository.
+2. Put each line it prints that starts with "NEEDS YOU:" first on the "needs you" list, and each "LOG:" line in the log.
+3. Commit everything with the message on its last "COMMIT:" line and push to main.
 
-Not during setup, not in scheduled runs, and not for quick questions to
-the owner about the task in front of you. One check covers every
-question in the turn.
+```bash
+URL=https://github.com/shusteradvisory/second-brain-bundle
+TZN=$(sed -n 's/^- Time zone: *//p' CLAUDE.md | head -1)
+TODAY=$(TZ="${TZN:-UTC}" date +%F)
+CH=$(sed -n 's/^Bundle channel: *//p' CLAUDE.md | head -1); CH=${CH:-stable}
+W=$(mktemp -d); T=$W/bundle; OUT=""; H0=""
+alarm() { D=$(sed -n 2p .second-brain/VERSION 2>/dev/null)
+  S=$(date -d "$D" +%s 2>/dev/null) || S=0
+  if [ $(( ($(date -d "$TODAY" +%s) - S) / 86400 )) -gt 7 ]; then
+    echo "NEEDS YOU: Updates from Matt haven't reached your brain for a week; tell Matt"; fi; }
+stop() { echo "LOG: copy step: $1; nothing changed"; alarm; echo "COMMIT: Bundle failed"; rm -rf "$W"; }
+fail() { git reset -q --hard "$H0"; git clean -fdq
+  [ "$(git remote get-url origin 2>/dev/null)" = "$R0" ] || git remote set-url origin "$R0"
+  printf '%s\n' "$OUT" | sed -n 's/^LOG: /LOG: (undone) /p'; stop "$1"; }
+has() { printf '%s\n' "$2" | grep -qxF -- "$1"; }
+kept() { # the owner's files from skill $1 sit unchanged in a new $1-own folder
+  for O in $(git status --porcelain=v1 -uall | sed -n "s|^?? \(\.claude/skills/$1-own[-0-9]*\)/.*|\1|p" | sort -u); do
+    ok=1; for F in $(git ls-tree -r --name-only "$H0" ".claude/skills/$1/"); do
+      git show "$H0:$F" | diff -q -I '^name:' -I '^description:' - "$O/${F#.claude/skills/$1/}" >/dev/null 2>&1 || ok=0; done
+    [ $ok = 1 ] && return 0; done; return 1; }
+main() {
+  R0=$(git remote get-url origin 2>/dev/null)
+  if [ -n "$(git status --porcelain)" ]; then
+    { git add -A && git commit -qm "Before bundle copy"; } || { stop "couldn't save today's work first"; return; }; fi
+  H0=$(git rev-parse HEAD) || { stop "no saved state to go back to"; return; }
+  git clone -q --depth 1 --branch "$CH" "$URL" "$T" 2>/dev/null || { stop "clone of $CH failed"; return; }
+  OUT=$(node "$T/copier/copy.js" --bundle "$T" --today "$TODAY" ${SB_FIRST:+--first} 2>&1); RC=$?
+  C=$(printf '%s\n' "$OUT" | sed -n 's/^COMMIT: //p' | tail -1)
+  [ "$RC" = 0 ] && [ -n "$C" ] || { printf '%s\n' "$OUT" | grep '^NEEDS YOU: '; fail "the copier stopped"; return; }
+  BAD=""
+  [ "$(git rev-parse HEAD)" = "$H0" ] || BAD="$BAD (it made a commit)"
+  [ "$(git remote get-url origin 2>/dev/null)" = "$R0" ] || BAD="$BAD .git/config"
+  CP=$(git show "$H0:.second-brain/copied.txt" 2>/dev/null | awk 'NF>=3{print $2}' | sort -u)
+  CL=$(ls "$T/skills" 2>/dev/null)
+  set -f; IFS='
+'
+  for L in $(git status --porcelain=v1 -uall --no-renames); do
+    X=${L%"${L#??}"}; P=${L#???}
+    case "$P" in .second-brain/*|wiki/choices.md|wiki/rules-edits-*) continue ;; esac
+    case "$P" in .claude/skills/*/*) ;; *) BAD="$BAD $P"; continue ;; esac
+    N=${P#.claude/skills/}; N=${N%%/*}; BASE=$(printf '%s' "$N" | sed -E 's/-own(-[0-9]+)?$//')
+    if [ "$N" != "$BASE" ]; then [ "$X" = "??" ] && { has "$BASE" "$CP" || has "$BASE" "$CL"; } && continue
+    elif has "$N" "$CP"; then continue
+    elif has "$N" "$CL"; then { [ "$X" = "??" ] || kept "$N"; } && continue; fi
+    BAD="$BAD $P"
+  done
+  unset IFS; set +f
+  git show "$H0:wiki/choices.md" 2>/dev/null | awk '/^## Answered/{a=1;next} /^## /{a=0} a&&/^- /' > "$W/answered"
+  while IFS= read -r A; do grep -qxF -- "$A" wiki/choices.md 2>/dev/null || BAD="$BAD wiki/choices.md(answered)"; done < "$W/answered"
+  if [ -n "$BAD" ]; then
+    echo "NEEDS YOU: Today's update from Matt tried to change something outside its own files; nothing was saved. Tell Matt"
+    fail "the copier touched$BAD"; return; fi
+  printf '%s\n' "$OUT" | grep -E '^(NEEDS YOU|LOG): '
+  echo "COMMIT: $C"; rm -rf "$W"
+}
+main
+```
 
-## Steps
+Never edit the files it copies (.second-brain/rules.md, the skills it lists in .second-brain/copied.txt). Never change this section except in a session with Matt.
 
-1. Write each question as one line.
-2. For each, start from the page listing everything to find the pages
-   on that person, organization or topic. Read those pages and the
-   decisions page, then search raw, including raw/notes, for its key
-   words and a few synonyms. Read only the hits, and quote the source
-   when it's there rather than a page's summary.
-3. Mark each one:
-   - answered: quote it and name the source;
-   - partly answered: the answer rests on an inference or someone's
-     opinion; say what would settle it;
-   - open.
-4. Name the decision each one changes. If it changes none, cut it.
-5. Name who should answer: the person who actually knows. If you can
-   find it yourself in a connected source or a document, do that instead
-   of asking.
-6. Narrow the wording: one question at a time, plain words, nothing the
-   person doesn't need to see.
-7. If the owner asked where things stand, also list open questions nobody
-   raised that a pending decision depends on, most important first.
+## Routines and schedules
 
-## Hand back
+Routines (set these up yourself during setup; I shouldn't have to do anything by hand, now or later):
+- Two routines, plus a backup for the daily one, each with its steps in a file in this repository and a phrase that starts it:
+  - "daily update", early each morning: follow the daily-update skill and the source steps in its routine file, then the copy step above. "daily update backup" means: if the log shows today's daily update already ran, add one line to the log and stop; otherwise do the daily update.
+  - "weekly check", Sunday evening: follow the weekly-check skill. Its schedules part: each week it also replaces the schedules conversation with a fresh one set up the same way, moves every schedule over to it, deletes the old schedules and archives the old conversation, so it stays small. When it recreates them, it keeps the model ID unless the tool that starts sessions lists the available models or rejects the current one. It never writes a model ID from memory; if it changes one, it fires the daily update once and confirms it pushed.
+- To run them on a schedule: start a separate conversation called "Second brain schedules", with no repository, on Sonnet (not Haiku), in Auto mode so it can start runs without anyone approving them. Its only job is starting runs. Its first message is just: Reply with one word: ready. Don't give it standing instructions; each scheduled message carries its own steps. Then schedule each routine to fire into that conversation: the daily update at 10:00 UTC every day, the daily update backup at 11:00 UTC every day, and the weekly check at 23:00 UTC on Sundays. Each schedule's message is exactly this, filling in the parts in angle brackets:
+    Scheduled firing: <routine> for <this repository>.
+    1. Start a fresh session on <repository URL> at revision main, model
+       <current Sonnet model ID>, titled "Second brain <routine>" plus
+       the current date and time in <my time zone>. Its only message is
+       exactly: <phrase>
+       If that fails, try again, up to three times.
+    2. Then archive the session named in your most recent "last run:"
+       reply, unless it is still working. Idle or review ready counts as
+       finished. Don't call list_sessions. If archiving fails, skip it.
+    3. Reply in one line: "last run: <new session id>", or "failed:
+       <reason>" if no session started. Nothing else.
+- When I ask for a new routine later, do the same: steps in a file, a phrase, and a schedule with that message. Never ask me to open a settings screen or pick a repository or connector.
+- "fix my schedules" means: first check the log. If today's daily update ran, republish my briefing at its existing link and check its date. Otherwise redo setup steps 5 and 7 (a fresh schedules conversation, the three schedules, and the test fires). Then tell me in one line what was wrong and whether it worked.
 
-Before any question goes out:
+## What I set up myself
 
-- Found: the answer and its source, one line each.
-- Still worth asking: grouped by who answers, in the narrowest wording.
+(Standing rules the owner gives. Add here only after asking, as the floor says.)
 
-Leave out the questions you cut unless the owner asks.
+## My details
 
-Put any open question that matters and isn't on a page yet on the right
-page or the "needs you" page. Follow CLAUDE.md's hard rule in
-everything you hand back.
-END SKILL
-
-START SKILL document-review
----
-name: document-review
-description: Review, fix, or rewrite a document or draft so it is right, tight and sounds like the owner. Two modes - feedback (findings only) and fix (hand back the fixed copy). Use when the owner asks to review, check, critique, tighten, edit or fix a document, memo, email, policy, letter, proposal or page, says "de-slop this", "make this sound like me" or "make this sound human", or before showing any draft written as the owner.
----
-
-# Document review
-
-Installed by the second brain setup. Updates replace this file; save your
-own changes as a new skill.
-
-## Which mode
-
-- **Fix** (the default): the owner asked to check, fix, tighten, edit,
-  de-slop, or make it sound like them, or you're about to show a draft
-  written as them. Apply the passes and hand back the fixed copy.
-- **Feedback**: the owner asked for a review, feedback or a critique.
-  Give findings only.
-
-Four passes, in this order. Finish each before the next. Never name the
-passes to the owner unless they ask how you reviewed it.
-
-## Pass 1: Substance
-
-- Every factual claim is true and traceable to a source (a document, a
-  call, the wiki). Mark anything you can't trace UNVERIFIED.
-- What it says a person, team or product can do matches what they do
-  today.
-- The main point is the one the reader needs, where they'll see it.
-- Nothing important is missing for this reader and this decision.
-
-If pass 1 finds a problem that changes the main point, stop and tell the
-owner before going on.
-
-## Pass 2: Slop and voice
-
-Strip what sounds generated:
-- Em dashes. Use a comma, a period, or rewrite.
-- AI words: delve, crucial, pivotal, robust, leverage, landscape,
-  testament, underscore, showcase, foster, intricate, enhance, vibrant,
-  seamless, streamline. Use the plain word or cut it.
-- Chatbot lines ("I hope this helps", "let me know if", "great
-  question"), upbeat closers, bold labels at the start of sentences,
-  emojis, Title Case headings.
-- "It's not just X, it's Y." Say the one thing that's true.
-- Filler: "in order to" becomes "to"; "it is important to note that"
-  goes.
-- Ideas forced into threes; "serves as" for "is"; tails like ",
-  ensuring that..."; "experts say" with nobody named; every sentence the
-  same length.
-- Clean but generic: tidy and about nothing in particular. Put the
-  specifics from the source back in. Never invent them.
-
-Then the voice. Read the wiki's "how I write" page if there is one and
-follow it over anything above, including the dash and word lists. If
-there isn't one, keep it short, plain and concrete, and offer once:
-"Paste me three to five messages you wrote that sound like you, and I'll
-keep a page on how you write." Save patterns only (openers, length,
-words they use or avoid), never the messages' text, and nothing the
-hard rule keeps out.
-
-## Pass 3: Bloat
-
-Cut repeats, background the reader already knows, and detail that
-doesn't serve the reader's decision.
-
-## Pass 4: Clarity
-
-Fix sentences a reader would read twice, unclear "this" or "it", and
-undefined terms. Answer first, then support.
-
-## Hand back
-
-- Fix mode: the fixed copy first, ready to copy. Then one to three lines
-  on what changed, mainly judgment calls like a cut claim, and anything
-  from pass 1 the owner needs to decide.
-- Feedback mode: findings in pass order, each with where, the problem
-  and the fix. Skip passes that found nothing.
-
-## Hard rules
-
-- Never change a fact: numbers, names, dates, commitments and the ask
-  survive exactly.
-- Never add a claim. If a vague sentence has nothing behind it, cut it
-  and say what's missing.
-- If it's already clean, say so and hand it back unchanged.
-- Follow CLAUDE.md's hard rule. If the document holds details the hard
-  rule keeps out, stop and say so instead of working on it.
-- Never send or post anything.
-END SKILL
+- Time zone: <time zone name, like America/New_York>
+- Briefing address: <work email read on the phone>
+- My setup answers: <wiki page with the setup answers>
+END CLAUDE.md
 </script>
 <script>
   // No one-word last lines on browsers without text-wrap: pretty.
