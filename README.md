@@ -7,6 +7,8 @@ Public site only. Nothing from the venture wiki, the CRM, or any client or
 patient information goes in this repo.
 
 - `index.html`: the home page. No build step.
+- `robots.txt`, `sitemap.xml`: for search engines. Add new pages to the
+  sitemap.
 - `second-brain/index.html`: "Matt's Owner-Operator Second Brain Guide". This
   is the master source of that guide; there is no other copy. Its setup
   prompt sits in the page as a template and is shown after the form.
@@ -21,6 +23,8 @@ patient information goes in this repo.
 - `assets/`: logo and icon files are copies of `brand/` in the private
   consultant-workspace repo, which is the master. Don't edit them here;
   re-copy when the master changes.
+- `assets/share-card.png`: the link-preview image (master in `brand/`). It
+  carries the home page headline, so remake it if the headline changes.
 - `assets/matt-shuster.jpg`: the headshot, resized from
   `brand/matt-shuster-headshot.jpg` (master).
 - `assets/shuster-logo.png`, `assets/shuster-logo-email.png` and
