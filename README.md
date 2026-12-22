@@ -7,6 +7,8 @@ Public site only. Nothing from the venture wiki, the CRM, or any client or
 patient information goes in this repo.
 
 - `index.html`: the home page. No build step.
+  Keep its `google-site-verification` tag: Google Search Console
+  (matt@shusteradvisory.com) loses access to the site without it.
 - `robots.txt`, `sitemap.xml`: for search engines. Add new pages to the
   sitemap.
 - `second-brain/index.html`: "Matt's Owner-Operator Second Brain Guide". This
