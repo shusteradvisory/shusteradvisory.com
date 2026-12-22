@@ -21,6 +21,13 @@ patient information goes in this repo.
   paste into Apps Script, then Deploy > Manage deployments > edit > Version:
   New version. A new deployment changes the URL, which is set as `ENDPOINT`
   in the page's script, and breaks the form until updated.
+- `second-brain/rules.json`: extra words the Google version of the second brain
+  screens for. Every center's script reads it once a night. Public: general names
+  and phrases only, never anything from a client, center or call. Only add
+  entries, raise `version` by 1 each time, and run
+  `ops/gemini-move/screen-test/check-rules-file.js` in cuepri-workspace first:
+  the scripts refuse a file that drops an entry. `pause: true` pauses filing at
+  every center.
 - Form answers are emailed only. They are never stored in this repo.
 - `assets/`: logo and icon files are copies of `brand/` in the private
   consultant-workspace repo, which is the master. Don't edit them here;
