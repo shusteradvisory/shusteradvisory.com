@@ -170,6 +170,17 @@ h2 { font-size: clamp(1.9rem, 6vw, 2.5rem); line-height: 1.1; }
   .join::after { left: 100%; top: calc(50% - 1.5px); width: 30px; height: 3px; }
   .ans { margin: 0; padding: 30px; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
 }
+.mail { width: min(420px, calc(100vw - 32px)); border: 0; border-radius: 14px; padding: 24px; background: var(--bg); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.mail::backdrop { background: rgba(12,20,36,.6); }
+.mail h2 { font-size: 1.6rem; padding-right: 40px; }
+.mail p { margin: 8px 0 16px; color: var(--muted); }
+.mail .ways { display: grid; gap: 8px; }
+.mail .ways a { display: block; background: #fff; border: 1px solid #d9d0c2; border-radius: 10px; padding: 13px 16px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.mail .ways a:hover { border-color: var(--accent); }
+.mail .addr { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.mail button { min-height: 44px; min-width: 44px; border: 0; border-radius: 10px; background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.mail .shut { position: absolute; top: 14px; right: 14px; font-size: 1.5rem; line-height: 1; color: var(--muted); }
+.mail :focus-visible { outline: 3px solid var(--logo-dot); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -291,7 +302,36 @@ h2 { font-size: clamp(1.9rem, 6vw, 2.5rem); line-height: 1.1; }
   </footer>
 </div>
 </main>
+<dialog class="mail" aria-labelledby="mail-title">
+  <button class="shut" type="button" aria-label="Close">&times;</button>
+  <h2 id="mail-title">Set up your free&nbsp;call</h2>
+  <p>Where do you send email&nbsp;from?</p>
+  <div class="ways">
+    <a class="gmail" target="_blank" rel="noopener">Gmail</a>
+    <a class="outlook" target="_blank" rel="noopener">Outlook on the&nbsp;web</a>
+    <a class="app">My computer&rsquo;s mail&nbsp;app</a>
+  </div>
+  <div class="addr"><span class="email">matt@shusteradvisory.com</span><button class="copy" type="button">Copy</button></div>
+</dialog>
 <script>
+// Phones open their mail app from the link. A computer with no mail app does nothing on mailto, so offer choices there.
+{
+  const box = document.querySelector(".mail"), $ = c => box.querySelector(c), copy = $(".copy");
+  const links = [...document.querySelectorAll('a[href^="mailto:"]')];
+  const url = new URL(links[0].href), to = url.pathname, q = new URLSearchParams(url.search);
+  const subject = encodeURIComponent(q.get("subject")), body = encodeURIComponent(q.get("body"));
+  $(".gmail").href = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`;
+  $(".outlook").href = `https://outlook.office.com/mail/deeplink/compose?to=${to}&subject=${subject}&body=${body}`;
+  $(".app").href = links[0].href;
+  if (box.showModal && matchMedia("(hover: hover) and (pointer: fine)").matches)
+    links.forEach(a => a.addEventListener("click", e => { e.preventDefault(); copy.textContent = "Copy"; box.showModal(); }));
+  $(".shut").addEventListener("click", () => box.close());
+  box.addEventListener("click", e => { if (e.target === box) box.close(); });
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(to); copy.textContent = "Copied"; }
+    catch { getSelection().selectAllChildren($(".email")); copy.textContent = "Press Ctrl+C"; }
+  });
+}
 {
   const cards = [...document.querySelectorAll(".scrap")], rows = [...document.querySelectorAll(".sheet li")];
   const clear = document.querySelector(".clear"), cleared = document.querySelector(".cleared"), two = document.querySelector(".pile-two");
