@@ -9,6 +9,14 @@ patient information goes in this repo.
 - `index.html`: the home page. No build step.
   Keep its `google-site-verification` tag: Google Search Console
   (matt@shusteradvisory.com) loses access to the site without it.
+- `treatment-centers/index.html`, `small-businesses/index.html`: the example
+  pages behind the home page's two doors. Treatment centers come first
+  everywhere. The header and footer are repeated in all three pages, so change
+  them in all three.
+- `assets/site.css`, `assets/mail.js`: the styles and the email box those three
+  pages share. The guide has its own.
+- Site rules: samples are labeled made-up, and nothing on the site says
+  something hasn't been set up, built or tested.
 - `robots.txt`, `sitemap.xml`: for search engines. Add new pages to the
   sitemap.
 - `second-brain/index.html`: "Matt's Owner-Operator Second Brain Guide". This
