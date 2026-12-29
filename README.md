@@ -13,8 +13,12 @@ patient information goes in this repo.
   pages behind the home page's two doors. Treatment centers come first
   everywhere. The header and footer are repeated in all three pages, so change
   them in all three.
+- `articles/<topic>/index.html`: articles, linked from the page they fit. No
+  "Articles" menu item until there are two or three. Only
+  the first paragraph of `referral-sources` is a true story; its sample center
+  is invented and must stay labeled.
 - `assets/site.css`, `assets/mail.js`: the styles and the email box those three
-  pages share. The guide has its own.
+  pages and the articles share. The guide has its own.
 - Site rules: samples are labeled made-up, and nothing on the site says
   something hasn't been set up, built or tested.
 - `robots.txt`, `sitemap.xml`: for search engines. Add new pages to the
