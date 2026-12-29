@@ -16,7 +16,8 @@ patient information goes in this repo.
 - `articles/<topic>/index.html`: articles, linked from the page they fit. No
   "Articles" menu item until there are two or three. Only
   the first paragraph of `referral-sources` is a true story; its sample center
-  is invented and must stay labeled.
+  is invented and must stay labeled. In `group-attendance`, the sample table is
+  invented and must stay labeled; the rest is true or advice worded as "could".
 - `assets/site.css`, `assets/mail.js`: the styles and the email box those three
   pages and the articles share. The guide has its own.
 - Site rules: samples are labeled made-up, and nothing on the site says
