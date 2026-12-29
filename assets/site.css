@@ -115,6 +115,8 @@ h2 { font-size: clamp(1.9rem, 6vw, 2.5rem); line-height: 1.1; }
 .ans { margin-top: 20px; background: #15233b; color: var(--bg); border-radius: 14px; padding: 20px; min-width: 0; }
 .ans h3 { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 5vw, 1.9rem); line-height: 1.15; text-wrap: balance; }
 .ans p { color: #cdc6bb; font-size: 0.92rem; margin: 14px 0 6px; }
+.hip { margin-top: 6px; } .hip a { padding: 11px 16px; color: var(--ink); text-decoration: none; } .hip a:hover { background: #fff; } #hipaa { scroll-margin-top: 20px; }
+.todo { list-style: none; margin: 14px 0 0; padding: 0; } .todo li { border-top: 1px solid rgba(255,255,255,.18); padding: 10px 0; text-wrap: pretty; } .todo b { color: #e8872b; font-weight: 600; }
 .bar { display: grid; grid-template-columns: 5.6em 1fr 4.4em; gap: 10px; align-items: center; padding: 5px 0; font-size: 0.92rem; }
 .bar i { height: 14px; background: rgba(255,255,255,.12); border-radius: 4px; overflow: hidden; } .bar i b { display: block; height: 100%; background: var(--logo-dot); }
 .bar em { font-style: normal; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
