@@ -11,15 +11,16 @@ patient information goes in this repo.
   (matt@shusteradvisory.com) loses access to the site without it.
 - `treatment-centers/index.html`, `small-businesses/index.html`: the example
   pages behind the home page's two doors. Treatment centers come first
-  everywhere. The header and footer are repeated in all three pages, so change
-  them in all three.
-- `articles/<topic>/index.html`: articles, linked from the page they fit. No
-  "Articles" menu item until there are two or three. Only
+  everywhere. The header and footer are repeated in these pages, `articles/`
+  and every article, so change them in all of them.
+- `articles/index.html`: the list behind the "Articles" menu item. Add each new
+  article here, newest first, and to the sitemap.
+- `articles/<topic>/index.html`: articles, also linked from the page they fit. Only
   the first paragraph of `referral-sources` is a true story; its sample center
   is invented and must stay labeled. In `group-attendance`, the sample table is
   invented and must stay labeled; the rest is true or advice worded as "could".
-- `assets/site.css`, `assets/mail.js`: the styles and the email box those three
-  pages and the articles share. The guide has its own.
+- `assets/site.css`, `assets/mail.js`, `assets/menu.js`: the styles, the email
+  box and the phone menu those pages and the articles share. The guide has its own.
 - Site rules: samples are labeled made-up, and nothing on the site says
   something hasn't been set up, built or tested.
 - `robots.txt`, `sitemap.xml`: for search engines. Add new pages to the
