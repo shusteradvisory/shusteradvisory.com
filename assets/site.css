@@ -161,3 +161,4 @@ h2 { font-size: clamp(1.9rem, 6vw, 2.5rem); line-height: 1.1; }
   .nav.folds.open a { padding: 13px 0; border-top: 1px solid rgba(255,255,255,.16); font-size: 17px; }
 }
 @media (max-width: 359px) { .brand { font-size: 19px; gap: 8px; } }
+.or-email { align-self: flex-start; display: inline-block; padding: 10px 0; color: #e9e1d6; font-size: 16px; text-underline-offset: 4px; }

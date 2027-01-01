@@ -26,6 +26,9 @@ patient information goes in this repo.
   box and the phone menu those pages and the articles share. The guide has its own.
 - Site rules: samples are labeled made-up, and nothing on the site says
   something hasn't been set up, built or tested.
+- Every "Book a free intro call" button opens Matt's Google Calendar booking
+  page (30-minute slots, set in the matt@shusteradvisory.com calendar). Email is
+  the second option. No phone number goes on the site (Matt, 2027-01-01).
 - `robots.txt`, `sitemap.xml`: for search engines. Add new pages to the
   sitemap.
 - `second-brain/index.html`: "Matt's Owner-Operator Second Brain Guide". This
