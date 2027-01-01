@@ -11,8 +11,11 @@ patient information goes in this repo.
   (matt@shusteradvisory.com) loses access to the site without it.
 - `treatment-centers/index.html`, `small-businesses/index.html`: the example
   pages behind the home page's two doors. Treatment centers come first
-  everywhere. The header and footer are repeated in these pages, `articles/`
-  and every article, so change them in all of them.
+  everywhere. The header and footer are repeated in these pages, `articles/`,
+  `privacy/` and every article, so change them in all of them.
+- `privacy/index.html`: the privacy page, linked from every footer and the guide's
+  form. Update it in the same change that adds tracking, online booking, a form or
+  any outside service.
 - `articles/index.html`: the list behind the "Articles" menu item. Add each new
   article here, newest first, and to the sitemap.
 - `articles/<topic>/index.html`: articles, also linked from the page they fit. Only
