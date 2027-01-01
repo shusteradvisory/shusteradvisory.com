@@ -29,6 +29,8 @@ patient information goes in this repo.
 - Every "Book a free intro call" button opens Matt's Google Calendar booking
   page (30-minute slots, set in the matt@shusteradvisory.com calendar). Email is
   the second option. No phone number goes on the site (Matt, 2027-01-01).
+- Visitor counts: Cloudflare Web Analytics (Matt's Cloudflare account, no
+  cookies). The snippet sits just before `</body>` on every page; add it to new ones.
 - `robots.txt`, `sitemap.xml`: for search engines. Add new pages to the
   sitemap.
 - `second-brain/index.html`: "Matt's Owner-Operator Second Brain Guide". This
